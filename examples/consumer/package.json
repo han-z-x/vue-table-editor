@@ -1,0 +1,12 @@
+{
+  "name": "table-editor-consumer-example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "以使用方的身份验证 vue-table-editor 的构建产物：通过包的 exports 引用，而不是源码",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "typecheck": "vue-tsc --noEmit"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-demo
+*.log
+.DS_Store
+examples/consumer/node_modules
+examples/consumer/dist-example
+playwright-report
+test-results
+tsconfig.tsbuildinfo

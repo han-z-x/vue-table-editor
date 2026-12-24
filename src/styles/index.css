@@ -1,0 +1,108 @@
+/* 组件库的全局样式：主题变量、基础重置与公共按钮。宿主覆盖 .te-root 上的变量即可换肤。 */
+.te-root {
+  --te-color-primary: #2f6fed;
+  --te-color-primary-weak: rgb(47 111 237 / 14%);
+  --te-color-border: #d9dee5;
+  --te-color-header-bg: #f5f7fa;
+  --te-color-cell-header-bg: #f0f3f8;
+  --te-color-text: #1f2329;
+  --te-color-muted: #8a919f;
+  --te-color-danger: #d4380d;
+  --te-color-surface: #ffffff;
+  --te-font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --te-font-size: 14px;
+  --te-radius: 6px;
+  --te-max-height: 520px;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  box-sizing: border-box;
+  font-family: var(--te-font-family);
+  font-size: var(--te-font-size);
+  line-height: 1.5;
+  color: var(--te-color-text);
+  text-align: left;
+}
+
+/* 全屏：铺满视口。用浏览器全屏接口进入时，浏览器会做同样的定位 */
+.te-root--fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  padding: 8px 12px;
+  background: var(--te-color-surface);
+}
+
+.te-root *,
+.te-root *::before,
+.te-root *::after {
+  box-sizing: border-box;
+}
+
+.te-root button {
+  font-family: inherit;
+}
+
+/* 公共按钮：工具栏与公式弹窗共用 */
+.te-root .te-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.te-root .te-btn:hover:not(:disabled) {
+  background: var(--te-color-header-bg);
+}
+
+.te-root .te-btn:focus-visible {
+  outline: 2px solid var(--te-color-primary);
+  outline-offset: -1px;
+}
+
+.te-root .te-btn:disabled {
+  color: var(--te-color-muted);
+  cursor: not-allowed;
+}
+
+.te-root .te-btn--icon {
+  width: 28px;
+  padding: 0;
+  justify-content: center;
+}
+
+.te-root .te-btn--danger:not(:disabled) {
+  color: var(--te-color-danger);
+}
+
+.te-root .te-btn--primary:not(:disabled) {
+  border-color: var(--te-color-primary);
+  background: var(--te-color-primary);
+  color: #fff;
+}
+
+.te-root .te-btn--primary:not(:disabled):hover {
+  background: #2a62d6;
+}
+
+.te-root .te-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+/* 公式弹窗打开时锁定页面滚动 */
+html:has(.te-dialog[open]) {
+  overflow: hidden;
+}
